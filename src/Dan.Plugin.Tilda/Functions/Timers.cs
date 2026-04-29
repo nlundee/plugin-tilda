@@ -74,7 +74,7 @@ public class Timers(
         var keys = GetKeysAsync("Tilda-Cache_Absolute*");
         await foreach (var key in keys)
         {
-            var expiry = await db.KeyExpireTimeAsync(key);
+            var expiry = await db.KeyTimeToLiveAsync(key);
             if (expiry is null)
             {
                 logger.LogInformation("Expiry for key {key} is null", key);
